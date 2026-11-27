@@ -460,6 +460,64 @@
     if (!e.target.closest || !e.target.closest(".hx-nav-item")) closeMenus(null);
   });
 
+  /* Login account menu — menu-button keyboard pattern (arrows, Home/End, Esc, Tab) */
+  qsa(".hx-nav-item--account").forEach(function (item) {
+    var trigger = qs(".hx-nav-trigger", item);
+    var items = qsa('[role="menuitem"]', item);
+    if (!trigger || !items.length) return;
+
+    function focusItem(index) {
+      items[(index + items.length) % items.length].focus();
+    }
+
+    function openMenu(index) {
+      closeMenus(item);
+      item.classList.add("is-open");
+      trigger.setAttribute("aria-expanded", "true");
+      focusItem(index);
+    }
+
+    function closeMenu(returnFocus) {
+      item.classList.remove("is-open");
+      trigger.setAttribute("aria-expanded", "false");
+      if (returnFocus) trigger.focus();
+    }
+
+    trigger.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openMenu(0);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        openMenu(-1);
+      }
+    });
+
+    item.addEventListener("keydown", function (e) {
+      var i = items.indexOf(e.target);
+      if (i === -1) return;
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        focusItem(i + 1);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        focusItem(i - 1);
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        focusItem(0);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        focusItem(-1);
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        closeMenu(true);
+      } else if (e.key === "Tab") {
+        closeMenu(false);
+      }
+    });
+  });
+
   /* ---------------------------------------------------------------------
      Animated counters
      --------------------------------------------------------------------- */

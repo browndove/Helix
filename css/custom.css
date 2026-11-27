@@ -738,6 +738,23 @@ form.hx-form--attempted input[type="checkbox"].hx-field:invalid {
   color: var(--brand-white-fr);
 }
 
+/* Products menu: uniform Lucide tiles — 32px tile, 18px glyph, 1.75px stroke at any scale */
+.hx-menu__icon--product {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+}
+
+.hx-menu__icon--product svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.hx-menu__icon--product svg * {
+  vector-effect: non-scaling-stroke;
+}
+
 .hx-menu__title {
   display: block;
   font-size: 0.875rem;
@@ -814,6 +831,178 @@ form.hx-form--attempted input[type="checkbox"].hx-field:invalid {
 .hx-drawer-group__body a:hover {
   background: var(--brand-off-white);
   color: var(--brand-charcoal);
+}
+
+/* =========================================================================
+   Login account menu — desktop card + mobile drawer rows
+   ========================================================================= */
+
+/* Menu-button pattern: opens on hover or click (.is-open), not on focus-within */
+.hx-menu--account {
+  transform: translate(0, 4px);
+  transition:
+    opacity 150ms var(--helix-ease),
+    transform 150ms var(--helix-ease),
+    visibility 150ms;
+}
+
+/* Visibility flips instantly on open (so items can take focus right away) and after the fade on close */
+.hx-nav-item--account:hover > .hx-menu--account,
+.hx-nav-item--account.is-open > .hx-menu--account {
+  transform: translate(0, 0);
+  transition:
+    opacity 150ms var(--helix-ease),
+    transform 150ms var(--helix-ease),
+    visibility 0s;
+}
+
+.hx-nav-item--account:not(.is-open):not(:hover) > .hx-menu--account {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(0, 4px);
+  transition:
+    opacity 150ms var(--helix-ease),
+    transform 150ms var(--helix-ease),
+    visibility 0s linear 150ms;
+}
+
+/* Shares the mega-menu card's radius, border and shadow; tighter padding */
+.hx-account-menu {
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.hx-account-menu__list {
+  display: grid;
+  gap: 4px;
+}
+
+.hx-account-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border-radius: 10px;
+  padding: 12px;
+  text-decoration: none;
+  color: var(--brand-charcoal);
+  transition: background-color 120ms ease;
+}
+
+.hx-account-item__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 0.5rem;
+  background: var(--brand-navy);
+  color: var(--brand-white-fr);
+  transition: background-color 120ms ease;
+}
+
+.hx-account-item svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.hx-account-item svg * {
+  vector-effect: non-scaling-stroke;
+}
+
+.hx-account-item__text {
+  display: block;
+  min-width: 0;
+  flex: 1;
+}
+
+.hx-account-item__title {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--brand-charcoal);
+}
+
+.hx-account-item__desc {
+  display: block;
+  margin-top: 2px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  line-height: 1.4;
+  color: color-mix(in oklch, var(--brand-graphite) 70%, var(--brand-pewter));
+}
+
+/* Pinned top-right, optically level with the 15px title */
+.hx-account-item__external {
+  margin-top: 2px;
+  color: var(--brand-pewter);
+  opacity: 0.55;
+  transition:
+    opacity 120ms ease,
+    color 120ms ease;
+}
+
+.hx-account-item:hover,
+.hx-account-item:focus-visible {
+  background: color-mix(in oklab, var(--brand-greenlight) 55%, var(--brand-white-fr));
+}
+
+.hx-account-item:hover .hx-account-item__icon,
+.hx-account-item:focus-visible .hx-account-item__icon {
+  background: var(--brand-green-hover);
+}
+
+.hx-account-item:hover .hx-account-item__external,
+.hx-account-item:focus-visible .hx-account-item__external {
+  color: var(--brand-navy);
+  opacity: 1;
+}
+
+.hx-account-item:focus-visible {
+  outline: 2px solid var(--brand-navy);
+  outline-offset: 0;
+}
+
+/* Mobile drawer: same rows, full width, no floating card */
+.hx-drawer-group__body--account {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  border-left: 0;
+  padding: 0.15rem 0 0.5rem;
+}
+
+.hx-drawer-group__body--account a.hx-account-item {
+  display: flex;
+  padding: 12px 1rem;
+  border-radius: 10px;
+  font-size: inherit;
+  color: var(--brand-charcoal);
+}
+
+.hx-drawer-group__body--account a.hx-account-item:hover {
+  background: color-mix(in oklab, var(--brand-greenlight) 55%, var(--brand-white-fr));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-menu--account,
+  .hx-nav-item--account:hover > .hx-menu--account,
+  .hx-nav-item--account.is-open > .hx-menu--account,
+  .hx-nav-item--account:not(.is-open):not(:hover) > .hx-menu--account {
+    transform: none;
+    transition: none;
+  }
+
+  .hx-account-item,
+  .hx-account-item__icon,
+  .hx-account-item__external {
+    transition: none;
+  }
 }
 
 /* =========================================================================
